@@ -113,10 +113,12 @@ main{padding:14px 16px 48px}.bar{gap:10px}.seg{width:100%}.seg button{flex:1;pad
 {
 const $=i=>document.getElementById(i), API='https://www.googleapis.com/youtube/v3/';
 // [이름, 한국 영상을 찾는 검색어(| 는 "또는"), 전 세계 검색용 카테고리(c)나 주제(t) 번호]
-const CATS=[['전체','쇼츠|한국|일상|레전드|실화|꿀팁',{}],['일상·브이로그','브이로그|일상|자취|직장인|육아',{c:22}],['유머','웃긴영상|개그|코미디|레전드|몰카',{c:23}],['엔터·방송','예능|연예인|드라마|아이돌|배우',{c:24}],['음악','노래|커버|신곡|플레이리스트|댄스',{c:10}],['음식','먹방|요리|레시피|맛집|간식',{t:'/m/02wbm'}],['게임','게임|롤|마인크래프트|로블록스|브롤스타즈',{c:20}],['스포츠','축구|야구|손흥민|골프|배구',{c:17}],['뷰티·패션','메이크업|화장품|코디|패션|헤어',{t:'/m/041xxh'}],['운동·건강','운동|다이어트|헬스|건강|스트레칭',{t:'/m/027x7n'}],['동물','강아지|고양이|반려견|동물|햄스터',{c:15}],['여행','여행|국내여행|해외여행|캠핑|호텔',{c:19}],['생활 꿀팁','꿀팁|살림|청소|정리|인테리어',{c:26}],['자동차','자동차|신차|시승|블랙박스|중고차',{c:2}],['과학·기술','과학|아이폰|갤럭시|인공지능|테크',{c:28}],['공부·지식','지식|역사|영어|공부|상식',{c:27}],['돈·비즈니스','재테크|주식|부업|부동산|창업',{t:'/m/09s1f'}],['영화·애니','영화|애니|결말포함|드라마 리뷰|웹툰',{c:1}],['뉴스·이슈','뉴스|이슈|사건|속보|논란',{c:25}]];
+const CATS=[['전체','쇼츠|한국|일상|레전드|실화|꿀팁',{}],['쇼핑쇼츠','꿀템|추천템|다이소|쿠팡|살림템|신박템|쇼핑템',{c:26}],['일상·브이로그','브이로그|일상|자취|직장인|육아',{c:22}],['유머','웃긴영상|개그|코미디|레전드|몰카',{c:23}],['엔터·방송','예능|연예인|드라마|아이돌|배우',{c:24}],['음악','노래|커버|신곡|플레이리스트|댄스',{c:10}],['음식','먹방|요리|레시피|맛집|간식',{t:'/m/02wbm'}],['게임','게임|롤|마인크래프트|로블록스|브롤스타즈',{c:20}],['스포츠','축구|야구|손흥민|골프|배구',{c:17}],['뷰티·패션','메이크업|화장품|코디|패션|헤어',{t:'/m/041xxh'}],['운동·건강','운동|다이어트|헬스|건강|스트레칭',{t:'/m/027x7n'}],['동물','강아지|고양이|반려견|동물|햄스터',{c:15}],['여행','여행|국내여행|해외여행|캠핑|호텔',{c:19}],['생활 꿀팁','꿀팁|살림|청소|정리|인테리어',{c:26}],['자동차','자동차|신차|시승|블랙박스|중고차',{c:2}],['과학·기술','과학|아이폰|갤럭시|인공지능|테크',{c:28}],['공부·지식','지식|역사|영어|공부|상식',{c:27}],['돈·비즈니스','재테크|주식|부업|부동산|창업',{t:'/m/09s1f'}],['영화·애니','영화|애니|결말포함|드라마 리뷰|웹툰',{c:1}],['뉴스·이슈','뉴스|이슈|사건|속보|논란',{c:25}]];
 const DAYS=[[1,'24시간'],[3,'3일'],[7,'1주일']];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('yt.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('yt.'+k,JSON.stringify(v))}catch{}}};
-const S={cat:0,days:3,sort:'ratio',kind:'short',size:'0',min:'10000',area:'kr',...store.get('opt2',{})}; if(!CATS[S.cat])S.cat=0;
+const S={cat:0,days:3,sort:'ratio',kind:'short',size:'0',min:'10000',area:'kr',...store.get('opt2',{})};
+S.cat=S.name?Math.max(0,CATS.findIndex(c=>c[0]===S.name)):S.cat&&S.cat+1; // 이름 없이 번호만 저장된 옛 설정은 한 칸 밀렸다
+if(!CATS[S.cat])S.cat=0;
 let q='',key=store.get('key',''),vids=[],next=[],run=0,found=0,busy=false;
 const FIND=18e5,WATCH=6e4; // 새 영상 찾기 30분, 조회수 다시 읽기 1분
 let cache=store.get('cache',{});
@@ -169,7 +171,7 @@ async function detail(ids){
 async function load(more,quiet){
   const id=++run;
   if(!key){busy=false;sample();return}
-  const [,words,c]=CATS[S.cat],kr=S.area==='kr',dur=S.kind==='short'?'short':'',ck=[S.cat,S.days,dur,S.area,q].join('|'),hit=cache[ck];
+  const [,words,c]=CATS[S.cat],kr=S.area==='kr',dur=S.kind==='short'?'short':'',ck=[CATS[S.cat][0],S.days,dur,S.area,q].join('|'),hit=cache[ck];
   if(!more&&!quiet&&hit&&Date.now()-hit.t<FIND){({vids,next}=hit);found=hit.t;busy=false;$('more').disabled=false;say();draw();watch();return}
   busy=true;$('more').disabled=true;
   if(!quiet){$('list').classList.add('busy');$('info').textContent='영상을 찾는 중입니다.'}
@@ -242,7 +244,7 @@ function openKey(){$('key').value=key;$('dlg').showModal()}
 function sync(){
   document.querySelectorAll('#cats button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.cat));
   document.querySelectorAll('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',DAYS[i][0]===S.days));
-  for(const k of['sort','kind','size','min','area'])$(k).value=S[k];store.set('opt2',S);
+  for(const k of['sort','kind','size','min','area'])$(k).value=S[k];S.name=CATS[S.cat][0];store.set('opt2',S);
 }
 CATS.forEach(([n],i)=>{const b=el('button','',n);b.onclick=()=>{S.cat=i;sync();b.scrollIntoView({block:'nearest',inline:'center'});load()};$('cats').append(b)});
 DAYS.forEach(([d,n])=>{const b=el('button','',n);b.onclick=()=>{S.days=d;sync();load()};$('days').append(b)});
