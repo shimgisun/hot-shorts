@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>막 터진 유튜브 영상</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="터진 영상">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#161616,#f3f3f3);--mute:light-dark(#5d5d5d,#a9a9a9);--line:light-dark(#e2e2e2,#303030);--soft:light-dark(#f3f3f3,#202020);--hot:light-dark(#c8201a,#ff7a6b)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header{display:flex;align-items:center;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line)}
+h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:0;flex:none}
+#find{flex:1;max-width:520px;margin:0 auto;display:flex}
+#find input{flex:1;height:44px;border:1px solid var(--line);border-right:0;border-radius:8px 0 0 8px;background:var(--bg);padding:0 14px}
+#find button{height:44px;padding:0 18px;border:0;border-radius:0 8px 8px 0;background:var(--ink);color:var(--bg);font-weight:700}
+.plain{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600;flex:none}
+.wrap{display:grid;grid-template-columns:200px minmax(0,1fr);max-width:1560px;margin:auto}
+nav{padding:20px 12px 40px 16px;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto}
+nav button{display:block;width:100%;min-height:42px;padding:0 14px;border:0;border-radius:8px;background:none;text-align:left;font-weight:550}
+nav button:hover{background:var(--soft)}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:750}
+main{padding:20px 28px 64px 16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:18px}
+.seg{display:flex;background:var(--soft);border-radius:8px;padding:3px}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:6px;background:none;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0003}
+.bar label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
+select{height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:600}
+#msg{padding:14px 18px;border-radius:8px;background:var(--soft);margin-bottom:20px;display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+#msg span{flex:1 1 300px}
+#msg button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
+#info{color:var(--mute);font-size:15px;margin:0 0 14px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 20px;transition:opacity .15s}
+#list.busy{opacity:.35}
+.v{display:block;color:inherit;text-decoration:none}
+.pic{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--soft)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+#list.tall{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:28px 16px}
+.tall .pic{aspect-ratio:9/16}
+.up{color:var(--hot)!important}
+.len{position:absolute;right:8px;bottom:8px;background:#000c;color:#fff;font-size:13px;font-weight:650;padding:1px 7px;border-radius:4px}
+.speed{margin:11px 0 0;font-size:20px;font-weight:800;color:var(--hot);letter-spacing:-.01em}
+.v h2{font-size:16.5px;line-height:1.4;font-weight:650;margin:3px 0 5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+a.v:hover h2{text-decoration:underline}
+.v p.m{margin:0;color:var(--mute);font-size:14.5px}
+.v p.m b{color:var(--ink);font-weight:700}
+@media(min-width:900px){
+.v.top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;padding-bottom:4px}
+.top .speed{font-size:40px;line-height:1.15;margin:0 0 8px}.top h2{font-size:25px;line-height:1.35;-webkit-line-clamp:3;margin-bottom:12px}.top p.m{font-size:16px}}
+#more{display:block;margin:36px auto 0;min-width:200px}
+dialog{border:0;border-radius:14px;padding:28px;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 6px;font-size:23px}dialog p{margin:0 0 14px;color:var(--mute)}
+dialog ol{padding-left:22px;margin:0 0 18px}dialog li{margin-bottom:9px}dialog a{color:var(--hot);font-weight:650}
+dialog input{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--bg)}
+#live{color:var(--mute);font-size:15px;margin:-10px 0 14px}
+.act{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.act .go{height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
+@media(max-width:760px){
+header{flex-wrap:wrap;padding:12px 16px;gap:10px;justify-content:space-between}h1{font-size:21px}#find{order:3;flex:1 0 100%;max-width:none}
+.wrap{display:block}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--bg);z-index:2;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav button{width:auto;flex:none;min-height:44px;background:var(--soft);white-space:nowrap}
+main{padding:14px 16px 48px}.bar{gap:10px}.seg{width:100%}.seg button{flex:1;padding:0 4px;min-height:44px}.bar label{flex:1 1 calc(50% - 5px);flex-direction:column;align-items:stretch;gap:3px;font-size:14px}
+#list{grid-template-columns:minmax(0,1fr)}#list.tall{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.tall .speed{font-size:18px}.tall h2{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>막 터진 유튜브 영상</h1>
+<form id="find" role="search"><input id="q" type="search" aria-label="검색어" placeholder="검색어로 찾기 (예: 캠핑)"><button>검색</button></form>
+<button class="plain" id="keyBtn">구글 키 연결</button>
+</header>
+<div class="wrap">
+<nav id="cats" aria-label="주제"></nav>
+<main>
+<div class="bar">
+<div class="seg" id="days" role="group" aria-label="올린 시기"></div>
+<label>정렬<select id="sort"><option value="ratio">작은 채널 대박순</option><option value="speed">시간당 조회수</option><option value="views">총 조회수</option><option value="new">최신순</option></select></label>
+<label>종류<select id="kind"><option value="short">쇼츠</option><option value="long">일반 영상</option><option value="any">전체</option></select></label>
+<label>채널 크기<select id="size"><option value="0">전체</option><option value="100000">구독자 10만 이하</option><option value="10000">구독자 1만 이하</option><option value="1000">구독자 1천 이하</option></select></label>
+<label>최소 조회수<select id="min"><option value="0">제한 없음</option><option value="10000">1만 이상</option><option value="100000">10만 이상</option><option value="1000000">100만 이상</option></select></label>
+<label>지역<select id="area"><option value="kr">한국</option><option value="all">전 세계</option></select></label>
+</div>
+<div id="msg" role="status" hidden><span></span><button></button></div>
+<p id="info" aria-live="polite"></p>
+<p id="live" hidden></p>
+<div id="list"></div>
+<button class="plain" id="more" hidden>더 찾기</button>
+</main>
+</div>
+<dialog id="dlg" aria-labelledby="dt">
+<h2 id="dt">구글 무료 키 연결</h2>
+<p>한 번만 하면 됩니다. 결제 정보를 넣으라는 화면이 나와도 건너뛰세요. 이 기능은 무료입니다.</p>
+<ol>
+<li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3 페이지</a>를 열고 구글 계정으로 로그인합니다. 프로젝트가 없으면 새로 만듭니다.</li>
+<li><b>사용</b>(Enable)을 누릅니다.</li>
+<li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">사용자 인증 정보</a>에서 <b>사용자 인증 정보 만들기 → API 키</b>를 고릅니다. API 제한은 YouTube Data API v3만 선택하세요.</li>
+<li>나온 키를 아래에 붙여넣습니다.</li>
+</ol>
+<form id="keyForm"><input id="key" type="password" autocomplete="off" aria-label="API 키" placeholder="API 키 붙여넣기">
+<div class="act"><button class="go">저장하고 영상 찾기</button><button type="button" class="plain" id="del">키 지우기</button><button type="button" class="plain" id="close">닫기</button></div></form>
+<p style="margin:16px 0 0;font-size:14.5px">키는 이 브라우저에만 저장되고 구글에만 전송됩니다. 키를 넣은 채로 다른 사람과 기기를 같이 쓰지 마세요.</p>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i), API='https://www.googleapis.com/youtube/v3/';
+// [이름, 한국 영상을 찾는 검색어(| 는 "또는"), 전 세계 검색용 카테고리(c)나 주제(t) 번호]
+const CATS=[['전체','쇼츠|한국|일상|레전드|실화|꿀팁',{}],['일상·브이로그','브이로그|일상|자취|직장인|육아',{c:22}],['유머','웃긴영상|개그|코미디|레전드|몰카',{c:23}],['엔터·방송','예능|연예인|드라마|아이돌|배우',{c:24}],['음악','노래|커버|신곡|플레이리스트|댄스',{c:10}],['음식','먹방|요리|레시피|맛집|간식',{t:'/m/02wbm'}],['게임','게임|롤|마인크래프트|로블록스|브롤스타즈',{c:20}],['스포츠','축구|야구|손흥민|골프|배구',{c:17}],['뷰티·패션','메이크업|화장품|코디|패션|헤어',{t:'/m/041xxh'}],['운동·건강','운동|다이어트|헬스|건강|스트레칭',{t:'/m/027x7n'}],['동물','강아지|고양이|반려견|동물|햄스터',{c:15}],['여행','여행|국내여행|해외여행|캠핑|호텔',{c:19}],['생활 꿀팁','꿀팁|살림|청소|정리|인테리어',{c:26}],['자동차','자동차|신차|시승|블랙박스|중고차',{c:2}],['과학·기술','과학|아이폰|갤럭시|인공지능|테크',{c:28}],['공부·지식','지식|역사|영어|공부|상식',{c:27}],['돈·비즈니스','재테크|주식|부업|부동산|창업',{t:'/m/09s1f'}],['영화·애니','영화|애니|결말포함|드라마 리뷰|웹툰',{c:1}],['뉴스·이슈','뉴스|이슈|사건|속보|논란',{c:25}]];
+const DAYS=[[1,'24시간'],[3,'3일'],[7,'1주일']];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('yt.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('yt.'+k,JSON.stringify(v))}catch{}}};
+const S={cat:0,days:3,sort:'ratio',kind:'short',size:'0',min:'10000',area:'kr',...store.get('opt2',{})}; if(!CATS[S.cat])S.cat=0;
+let q='',key=store.get('key',''),vids=[],next=[],run=0,found=0,busy=false;
+const FIND=18e5,WATCH=6e4; // 새 영상 찾기 30분, 조회수 다시 읽기 1분
+let cache=store.get('cache',{});
+
+const num=n=>{const f=(x,u)=>(x<10?Math.floor(x*10)/10:Math.floor(x)).toLocaleString('ko-KR')+u;return n>=1e8?f(n/1e8,'억'):n>=1e4?f(n/1e4,'만'):Math.round(n).toLocaleString('ko-KR')};
+const hours=v=>Math.max((Date.now()-v.at)/36e5,1);
+const ago=v=>{const h=(Date.now()-v.at)/36e5;return h<1?'1시간 이내':h<48?Math.floor(h)+'시간 전':Math.floor(h/24)+'일 전'};
+const speed=v=>v.views/hours(v), ratio=v=>v.subs?v.views/v.subs:0;
+const hangul=t=>/[가-힣]/.test(t||'');
+const secs=d=>{const m=/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||'')||[];return(+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0)};
+const clock=s=>{const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function say(text,btn,fn){$('msg').hidden=!text;if(!text)return;$('msg').children[0].textContent=text;const b=$('msg').children[1];b.hidden=!btn;b.textContent=btn||'';b.onclick=fn}
+
+async function call(path,params){
+  const u=new URL(API+path);for(const[k,v]of Object.entries({...params,key}))if(v!==''&&v!=null)u.searchParams.set(k,v);
+  let r;try{r=await fetch(u)}catch{throw{why:'net'}}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=j.error||{};throw{why:(e.details||[]).map(d=>d.reason).find(Boolean)+' '+(e.errors?.[0]?.reason||''),text:e.message||'오류 '+r.status}}
+  return j;
+}
+function explain(e){
+  const w=e.why||'';
+  if(w==='net')return['인터넷에 연결되지 않았거나 유튜브 서버에 닿지 못했습니다.','다시 시도',()=>load()];
+  if(/quota|rateLimit/i.test(w))return['오늘 쓸 수 있는 무료 검색을 다 썼습니다. 지금 보이는 영상의 조회수는 계속 새로 읽습니다. 한국 시간으로 오후 4~5시쯤 다시 채워집니다.'];
+  if(/SERVICE_DISABLED|accessNotConfigured/.test(w))return['이 키의 프로젝트에서 YouTube Data API v3가 꺼져 있습니다. "사용"을 누르고 몇 분 뒤 다시 시도하세요.','설정 방법 보기',openKey];
+  if(/API_KEY|keyInvalid|forbidden|ACCESS/i.test(w))return['API 키가 맞지 않거나 사용이 제한돼 있습니다. 키를 다시 확인하세요.','키 확인',openKey];
+  return['영상을 불러오지 못했습니다. '+(e.text||''),'다시 시도',()=>load()];
+}
+function save(ck){
+  cache[ck]={t:found,vids,next};
+  for(const k in cache)if(Date.now()-cache[k].t>FIND)delete cache[k];
+  store.set('cache',cache);
+}
+const chunks=a=>Array.from({length:Math.ceil(a.length/50)},(_,i)=>a.slice(i*50,i*50+50));
+async function detail(ids){
+  const items=(await Promise.all(chunks(ids).map(c=>call('videos',{part:'snippet,statistics,contentDetails,player',maxWidth:720,maxHeight:720,id:c.join(',')})))).flatMap(j=>j.items||[]);
+  const cs=(await Promise.all(chunks([...new Set(items.map(i=>i.snippet.channelId))]).map(c=>call('channels',{part:'snippet,statistics',id:c.join(',')})))).flatMap(j=>j.items||[]);
+  const chs=Object.fromEntries(cs.map(i=>[i.id,i]));
+  return items.filter(i=>i.snippet.liveBroadcastContent!=='upcoming').map(i=>{
+    const n=i.snippet,t=n.thumbnails||{},c=chs[n.channelId]||{},cs=c.statistics||{},sec=secs(i.contentDetails?.duration),w=+i.player?.embedWidth,h=+i.player?.embedHeight,views=+i.statistics?.viewCount||0;
+    return{id:i.id,title:n.title,ch:n.channelTitle,at:Date.parse(n.publishedAt),views,v0:views,t0:Date.now(),subs:cs.hiddenSubscriberCount?0:+cs.subscriberCount||0,sec,live:n.liveBroadcastContent==='live',
+      // 유튜브 API에는 쇼츠 표시가 없어서 3분 이하이면서 세로나 정사각형인 영상을 쇼츠로 본다
+      short:sec>0&&sec<=181&&(w&&h?h>=w:sec<=60||/#?shorts|쇼츠/i.test(n.title)),
+      kr:c.snippet?.country==='KR'||hangul(n.title)||hangul(n.channelTitle)||/^ko/.test(n.defaultAudioLanguage||''),
+      pic:(t.maxres||t.medium||t.high||t.default||{}).url};
+  });
+}
+async function load(more,quiet){
+  const id=++run;
+  if(!key){busy=false;sample();return}
+  const [,words,c]=CATS[S.cat],kr=S.area==='kr',dur=S.kind==='short'?'short':'',ck=[S.cat,S.days,dur,S.area,q].join('|'),hit=cache[ck];
+  if(!more&&!quiet&&hit&&Date.now()-hit.t<FIND){({vids,next}=hit);found=hit.t;busy=false;$('more').disabled=false;say();draw();watch();return}
+  busy=true;$('more').disabled=true;
+  if(!quiet){$('list').classList.add('busy');$('info').textContent='영상을 찾는 중입니다.'}
+  try{
+    // 기간을 나눠 찾아야 오래된 대형 채널 영상이 결과를 다 차지하지 않는다
+    const now=Date.now(),n=S.days===1?2:3,iso=t=>new Date(t).toISOString().slice(0,19)+'Z';
+    const parts=more?next:Array.from({length:n},(_,i)=>({after:iso(now-S.days*864e5*(i+1)/n),before:i?iso(now-S.days*864e5*i/n):'',page:''}));
+    const rs=await Promise.all(parts.map(p=>call('search',{part:'id',type:'video',order:'viewCount',maxResults:50,publishedAfter:p.after,publishedBefore:p.before,videoDuration:dur,pageToken:p.page,
+      ...(kr?{q:q||words,regionCode:'KR',relevanceLanguage:'ko'}:{q,videoCategoryId:c.c,topicId:c.t})})));
+    const old=new Map((more||quiet?vids:[]).map(v=>[v.id,v]));
+    const ids=[...new Set(rs.flatMap(r=>(r.items||[]).map(i=>i.id?.videoId).filter(Boolean)))].filter(i=>!old.has(i));
+    const got=await detail(ids);
+    if(id!==run)return;
+    vids=[...old.values()].concat(got).filter(v=>now-v.at<S.days*864e5+36e5);
+    next=parts.map((p,i)=>({...p,page:rs[i].nextPageToken||''})).filter(p=>p.page);
+    if(!more)found=now;
+    save(ck);say();draw();
+  }catch(e){
+    if(id!==run)return;
+    if(quiet){found=Date.now();say(...explain(e));return}
+    if(!more){vids=[];next=[]}draw();
+    if(!e.why&&!e.text)console.error(e);
+    if(!vids.length)$('info').textContent='';say(...explain(e));
+  }finally{if(id===run){busy=false;$('more').disabled=false}}
+}
+// 화면을 보고 있는 동안 조회수만 다시 읽는다. 읽던 자리가 움직이지 않게 순서는 그대로 둔다.
+async function watch(){
+  if(!key||busy||document.hidden||!vids.length)return;
+  if(Date.now()-found>FIND)return load(false,true);
+  const id=run,list=vids;
+  try{
+    const items=(await Promise.all(chunks(list.map(v=>v.id)).map(c=>call('videos',{part:'statistics',id:c.join(',')})))).flatMap(j=>j.items||[]);
+    if(id!==run)return;
+    const by=Object.fromEntries(items.map(i=>[i.id,+i.statistics?.viewCount||0]));
+    for(const v of list)if(by[v.id]){v.views=Math.max(v.views,by[v.id]);if(v.fill)v.fill()}
+    stamp();
+  }catch(e){if(id===run)$('live').textContent='조회수를 새로 읽지 못했습니다. 1분 뒤 다시 시도합니다.'}
+}
+function stamp(){$('live').hidden=!key||!vids.length;$('live').textContent='조회수 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' 기준 · 1분마다 새로 읽습니다'}
+function card(v,top,tall){
+  const a=el(v.id?'a':'div','v'+(top?' top':''));if(v.id){a.href='https://www.youtube.com/'+(v.short?'shorts/':'watch?v=')+encodeURIComponent(v.id);a.target='_blank';a.rel='noopener'}
+  const p=el('div','pic');if(v.pic){const i=el('img');i.src=v.pic;i.alt='';i.loading=top?'eager':'lazy';p.append(i)}else if(v.color)p.style.background=v.color;
+  p.append(el('span','len',v.live?'라이브':clock(v.sec)));
+  const b=el('div'),big=el('p','speed'),m=el('p','m'),n=el('p','m'),g=el('p','m up');
+  v.fill=()=>{
+    const x=ratio(v),lead=S.sort==='ratio'&&x>=1;
+    big.textContent=lead?`구독자의 ${num(x)}배`:`시간당 ${num(speed(v))}회`;
+    m.replaceChildren(el('b','','조회수 '+num(v.views)+'회'),' · '+ago(v));
+    n.textContent=v.ch+(v.subs?` · 구독자 ${num(v.subs)}명`:'')+(lead?` · 시간당 ${num(speed(v))}회`:x>=2?` · 구독자의 ${num(x)}배`:'');
+    const d=v.views-v.v0;g.hidden=!(d>0);if(d>0)g.textContent=`최근 ${Math.max(1,Math.round((Date.now()-v.t0)/6e4))}분 동안 +${d.toLocaleString('ko-KR')}회`;
+  };
+  v.fill();b.append(big,el('h2','',v.title),m,n,g);a.append(p,b);return a;
+}
+function draw(){
+  const f={speed,views:v=>v.views,ratio,new:v=>v.at}[S.sort],tall=S.kind==='short';
+  for(const v of vids)v.fill=null;
+  const out=vids.filter(v=>(S.area==='all'||v.kr)&&(S.kind==='any'||v.short===tall)&&v.views>=+S.min&&(!+S.size||v.subs&&v.subs<=+S.size)).sort((a,b)=>f(b)-f(a));
+  $('list').classList.remove('busy');$('list').classList.toggle('tall',tall);$('list').replaceChildren(...out.map((v,i)=>card(v,!i&&!tall)));
+  $('more').hidden=!next.length;stamp();
+  $('info').textContent=out.length?`${S.area==='kr'?'한국':'전 세계'} · ${CATS[S.cat][0]}${q?` “${q}”`:''} · 최근 ${DAYS.find(d=>d[0]===S.days)[1]} · ${out.length}개`:vids.length?'조건에 맞는 영상이 없습니다. 채널 크기나 최소 조회수를 낮추거나 "더 찾기"를 눌러보세요.':'찾은 영상이 없습니다. 기간을 늘리거나 다른 주제를 골라보세요.';
+}
+function sample(){
+  const now=Date.now(),T=['길고양이가 매일 같은 시간에 찾아오는 이유','10분 만에 끝내는 토마토 파스타','초보가 처음 완주한 하프 마라톤','방 하나를 20만 원으로 바꿔봤습니다','할머니가 처음 먹어본 마라탕','퇴근하고 만든 3천 원 도시락','강아지가 청소기를 만났을 때','한 달 동안 매일 줄넘기 천 개'],
+  D=[[5,212e4,8200],[9,86e4,2.1e4],[14,33e4,4e3],[31,140e4,5.1e4],[20,98e4,1.2e4],[44,60e4,3e4],[50,153e4,64e4],[62,45e4,6e4]],C=['#c65d3b','#28536b','#b8902f','#3b3a63','#4f6b46','#a63f55','#7b5239','#4a7c86'];
+  vids=T.map((t,i)=>({title:t,ch:'예시 채널 '+(i+1),at:now-D[i][0]*36e5,views:D[i][1],v0:D[i][1],t0:now,subs:D[i][2],sec:[48,58,41,59,37,55,24,52][i],color:C[i],short:true,kr:true}));next=[];draw();
+  $('info').textContent='아래는 화면을 보여드리려고 만든 예시입니다. 실제 영상이 아닙니다.';
+  say('구글 무료 키를 한 번 연결하면 실제 영상이 나옵니다. 5분쯤 걸립니다.','키 연결하기',openKey);
+}
+function openKey(){$('key').value=key;$('dlg').showModal()}
+function sync(){
+  document.querySelectorAll('#cats button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.cat));
+  document.querySelectorAll('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',DAYS[i][0]===S.days));
+  for(const k of['sort','kind','size','min','area'])$(k).value=S[k];store.set('opt2',S);
+}
+CATS.forEach(([n],i)=>{const b=el('button','',n);b.onclick=()=>{S.cat=i;sync();b.scrollIntoView({block:'nearest',inline:'center'});load()};$('cats').append(b)});
+DAYS.forEach(([d,n])=>{const b=el('button','',n);b.onclick=()=>{S.days=d;sync();load()};$('days').append(b)});
+for(const k of['kind','area'])$(k).onchange=e=>{S[k]=e.target.value;sync();load()};
+for(const k of['sort','size','min'])$(k).onchange=e=>{S[k]=e.target.value;sync();if(key)draw();else sample()};
+$('find').onsubmit=e=>{e.preventDefault();q=$('q').value.trim();load()};
+$('q').oninput=e=>{if(!e.target.value&&q){q='';load()}};
+$('more').onclick=()=>load(true);$('keyBtn').onclick=openKey;$('close').onclick=()=>$('dlg').close();
+$('del').onclick=()=>{key='';store.set('key','');cache={};store.set('cache',{});$('dlg').close();load()};
+$('keyForm').onsubmit=e=>{e.preventDefault();key=$('key').value.trim();store.set('key',key);cache={};store.set('cache',{});$('dlg').close();load()};
+setInterval(watch,WATCH);document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch()});
+sync();load();
+}
+</script>
+</body>
+</html>
