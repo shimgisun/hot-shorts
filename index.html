@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>막 터진 유튜브 영상</title>
+<title>막 터진 영상</title>
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="터진 영상">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -54,6 +54,7 @@ a.v:hover h2{text-decoration:underline}
 @media(min-width:900px){
 .v.top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;padding-bottom:4px}
 .top .speed{font-size:40px;line-height:1.15;margin:0 0 8px}.top h2{font-size:25px;line-height:1.35;-webkit-line-clamp:3;margin-bottom:12px}.top p.m{font-size:16px}}
+#again{margin:0 0 18px}
 #more{display:block;margin:36px auto 0;min-width:200px}
 dialog{border:0;border-radius:14px;padding:28px;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#0009}
@@ -63,7 +64,7 @@ dialog input{width:100%;height:48px;border:1px solid var(--line);border-radius:8
 #live{color:var(--mute);font-size:15px;margin:-10px 0 14px}
 .act{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.act .go{height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
 @media(max-width:760px){
-header{flex-wrap:wrap;padding:12px 16px;gap:10px;justify-content:space-between}h1{font-size:21px}#find{order:3;flex:1 0 100%;max-width:none}
+header{flex-wrap:wrap;padding:12px 16px;gap:10px;justify-content:space-between}h1{font-size:21px}#src{order:2;flex:1 0 100%}#find{order:3;flex:1 0 100%;max-width:none}
 .wrap{display:block}
 nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--bg);z-index:2;border-bottom:1px solid var(--line);scrollbar-width:none}
 nav button{width:auto;flex:none;min-height:44px;background:var(--soft);white-space:nowrap}
@@ -74,7 +75,8 @@ main{padding:14px 16px 48px}.bar{gap:10px}.seg{width:100%}.seg button{flex:1;pad
 </head>
 <body>
 <header>
-<h1>막 터진 유튜브 영상</h1>
+<h1>막 터진 영상</h1>
+<div class="seg" id="src" role="group" aria-label="사이트"><button>유튜브</button><button>틱톡</button></div>
 <form id="find" role="search"><input id="q" type="search" aria-label="검색어" placeholder="검색어로 찾기 (예: 캠핑)"><button>검색</button></form>
 <button class="plain" id="keyBtn">구글 키 연결</button>
 </header>
@@ -84,7 +86,7 @@ main{padding:14px 16px 48px}.bar{gap:10px}.seg{width:100%}.seg button{flex:1;pad
 <div class="bar">
 <div class="seg" id="days" role="group" aria-label="올린 시기"></div>
 <label>정렬<select id="sort"><option value="ratio">작은 채널 대박순</option><option value="speed">시간당 조회수</option><option value="views">총 조회수</option><option value="new">최신순</option></select></label>
-<label>종류<select id="kind"><option value="short">쇼츠</option><option value="long">일반 영상</option><option value="any">전체</option></select></label>
+<label id="kindBox">종류<select id="kind"><option value="short">쇼츠</option><option value="long">일반 영상</option><option value="any">전체</option></select></label>
 <label>채널 크기<select id="size"><option value="0">전체</option><option value="100000">구독자 10만 이하</option><option value="10000">구독자 1만 이하</option><option value="1000">구독자 1천 이하</option></select></label>
 <label>최소 조회수<select id="min"><option value="0">제한 없음</option><option value="10000">1만 이상</option><option value="100000">10만 이상</option><option value="1000000">100만 이상</option></select></label>
 <label>지역<select id="area"><option value="kr">한국</option><option value="all">전 세계</option></select></label>
@@ -92,6 +94,7 @@ main{padding:14px 16px 48px}.bar{gap:10px}.seg{width:100%}.seg button{flex:1;pad
 <div id="msg" role="status" hidden><span></span><button></button></div>
 <p id="info" aria-live="polite"></p>
 <p id="live" hidden></p>
+<button class="plain" id="again" hidden>새로 찾기</button>
 <div id="list"></div>
 <button class="plain" id="more" hidden>더 찾기</button>
 </main>
@@ -109,16 +112,34 @@ main{padding:14px 16px 48px}.bar{gap:10px}.seg{width:100%}.seg button{flex:1;pad
 <div class="act"><button class="go">저장하고 영상 찾기</button><button type="button" class="plain" id="del">키 지우기</button><button type="button" class="plain" id="close">닫기</button></div></form>
 <p style="margin:16px 0 0;font-size:14.5px">키는 이 브라우저에만 저장되고 구글에만 전송됩니다. 키를 넣은 채로 다른 사람과 기기를 같이 쓰지 마세요.</p>
 </dialog>
+<dialog id="ttDlg" aria-labelledby="ttt">
+<h2 id="ttt">틱톡 토큰 연결</h2>
+<p>틱톡 영상은 Apify라는 서비스로 찾습니다. 무료 회원은 매달 5달러어치를 쓸 수 있고, 카드는 등록하지 않아도 됩니다.</p>
+<ol>
+<li><a href="https://console.apify.com/sign-up" target="_blank" rel="noopener">Apify 가입 페이지</a>에서 구글 계정으로 가입합니다.</li>
+<li><a href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">API 토큰 화면</a>을 열고 토큰 옆의 복사 버튼을 누릅니다. 토큰은 <b>apify_api_</b>로 시작합니다.</li>
+<li>복사한 토큰을 아래에 붙여넣습니다.</li>
+</ol>
+<form id="ttForm"><input id="ttKey" type="password" autocomplete="off" aria-label="Apify 토큰" placeholder="Apify 토큰 붙여넣기">
+<div class="act"><button class="go">저장하고 영상 찾기</button><button type="button" class="plain" id="ttDel">토큰 지우기</button><button type="button" class="plain" id="ttClose">닫기</button></div></form>
+<p style="margin:16px 0 0;font-size:14.5px">토큰은 이 브라우저에만 저장되고 Apify에만 전송됩니다. 토큰이 있으면 Apify 크레딧을 쓸 수 있으니 다른 사람에게 보여주지 마세요.</p>
+</dialog>
 <script>
 {
 const $=i=>document.getElementById(i), API='https://www.googleapis.com/youtube/v3/';
 // [이름, 한국 영상을 찾는 검색어(| 는 "또는"), 전 세계 검색용 카테고리(c)나 주제(t) 번호]
 const CATS=[['전체','쇼츠|한국|일상|레전드|실화|꿀팁',{}],['쇼핑쇼츠','꿀템|추천템|다이소|쿠팡|살림템|신박템|쇼핑템',{c:26}],['일상·브이로그','브이로그|일상|자취|직장인|육아',{c:22}],['유머','웃긴영상|개그|코미디|레전드|몰카',{c:23}],['엔터·방송','예능|연예인|드라마|아이돌|배우',{c:24}],['음악','노래|커버|신곡|플레이리스트|댄스',{c:10}],['음식','먹방|요리|레시피|맛집|간식',{t:'/m/02wbm'}],['게임','게임|롤|마인크래프트|로블록스|브롤스타즈',{c:20}],['스포츠','축구|야구|손흥민|골프|배구',{c:17}],['뷰티·패션','메이크업|화장품|코디|패션|헤어',{t:'/m/041xxh'}],['운동·건강','운동|다이어트|헬스|건강|스트레칭',{t:'/m/027x7n'}],['동물','강아지|고양이|반려견|동물|햄스터',{c:15}],['여행','여행|국내여행|해외여행|캠핑|호텔',{c:19}],['생활 꿀팁','꿀팁|살림|청소|정리|인테리어',{c:26}],['자동차','자동차|신차|시승|블랙박스|중고차',{c:2}],['과학·기술','과학|아이폰|갤럭시|인공지능|테크',{c:28}],['공부·지식','지식|역사|영어|공부|상식',{c:27}],['돈·비즈니스','재테크|주식|부업|부동산|창업',{t:'/m/09s1f'}],['영화·애니','영화|애니|결말포함|드라마 리뷰|웹툰',{c:1}],['뉴스·이슈','뉴스|이슈|사건|속보|논란',{c:25}]];
-const DAYS=[[1,'24시간'],[3,'3일'],[7,'1주일']];
+// 틱톡은 "또는" 검색이 없어 검색어를 3개씩 따로 찾는다. 한국어 검색어가 위와 같은 주제는 적지 않는다.
+const TT_KR={'전체':'레전드|웃긴영상|꿀팁|일상|챌린지|실화','쇼핑쇼츠':'꿀템|추천템|다이소|쿠팡추천템|살림템|신박템'};
+const TT_ALL={'전체':'viral|satisfying|life hack|funny|challenge|storytime','쇼핑쇼츠':'tiktok made me buy it|amazon finds|gadgets|home finds|must haves','일상·브이로그':'day in my life|vlog|morning routine','유머':'funny|comedy skit|prank','엔터·방송':'celebrity|kpop idol|tv show clip','음악':'song cover|new music|dance','음식':'street food|recipe|mukbang','게임':'gaming|minecraft|roblox','스포츠':'football|basketball|gym fails','뷰티·패션':'makeup|skincare|outfit','운동·건강':'workout|weight loss|stretching','동물':'dog|cat|animals','여행':'travel|hidden gems|hotel','생활 꿀팁':'life hack|cleaning|organizing','자동차':'cars|car review|dashcam','과학·기술':'science|tech|ai tools','공부·지식':'did you know|history|study tips','돈·비즈니스':'side hustle|small business|investing','영화·애니':'movie clip|anime|movie recap','뉴스·이슈':'breaking news|news today|drama explained'};
+const DAYS_BY={yt:[[1,'24시간'],[3,'3일'],[7,'1주일']],tt:[[1,'24시간'],[3,'3일'],[7,'1주일'],[30,'1개월']]};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('yt.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('yt.'+k,JSON.stringify(v))}catch{}}};
-const S={cat:0,days:3,sort:'ratio',kind:'short',size:'0',min:'10000',area:'kr',...store.get('opt2',{})};
+const OPT={yt:{cat:0,days:3,sort:'ratio',kind:'short',size:'0',min:'10000',area:'kr',...store.get('opt2',{})},tt:{cat:0,days:7,sort:'ratio',kind:'any',size:'0',min:'10000',area:'kr',...store.get('opt.tt',{})}};
+let src=store.get('src','yt')==='tt'?'tt':'yt',S=OPT.yt,DAYS=DAYS_BY[src],ttKey=store.get('ttkey',''),ttCache=store.get('ttcache',{});
 S.cat=S.name?Math.max(0,CATS.findIndex(c=>c[0]===S.name)):S.cat&&S.cat+1; // 이름 없이 번호만 저장된 옛 설정은 한 칸 밀렸다
 if(!CATS[S.cat])S.cat=0;
+OPT.tt.cat=Math.max(0,CATS.findIndex(c=>c[0]===OPT.tt.name));S=OPT[src];
+const fans=()=>src==='tt'?'팔로워':'구독자';
 let q='',key=store.get('key',''),vids=[],next=[],run=0,found=0,busy=false;
 const FIND=18e5,WATCH=6e4; // 새 영상 찾기 30분, 조회수 다시 읽기 1분
 let cache=store.get('cache',{});
@@ -169,6 +190,7 @@ async function detail(ids){
   });
 }
 async function load(more,quiet){
+  if(src==='tt')return loadTT(more);
   const id=++run;
   if(!key){busy=false;sample();return}
   const [,words,c]=CATS[S.cat],kr=S.area==='kr',dur=S.kind==='short'?'short':'',ck=[CATS[S.cat][0],S.days,dur,S.area,q].join('|'),hit=cache[ck];
@@ -199,7 +221,7 @@ async function load(more,quiet){
 }
 // 화면을 보고 있는 동안 조회수만 다시 읽는다. 읽던 자리가 움직이지 않게 순서는 그대로 둔다.
 async function watch(){
-  if(!key||busy||document.hidden||!vids.length)return;
+  if(src==='tt'||!key||busy||document.hidden||!vids.length)return;
   if(Date.now()-found>FIND)return load(false,true);
   const id=run,list=vids;
   try{
@@ -210,49 +232,137 @@ async function watch(){
     stamp();
   }catch(e){if(id===run)$('live').textContent='조회수를 새로 읽지 못했습니다. 1분 뒤 다시 시도합니다.'}
 }
-function stamp(){$('live').hidden=!key||!vids.length;$('live').textContent='조회수 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' 기준 · 1분마다 새로 읽습니다'}
+// ---- 틱톡: Apify의 공개 도구(deepmine/tiktok-search-api)를 쓰는 사람의 토큰으로 직접 부른다 ----
+const TT='https://api.apify.com/v2/',TT_ACTOR='deepmine~tiktok-search-api',TT_MAX=60,TT_KEEP=864e5;
+const wait=ms=>new Promise(f=>setTimeout(f,ms));
+async function tt(path,body){
+  let r;try{r=await fetch(TT+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+ttKey,...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)})}catch{throw{why:'net'}}
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw{why:r.status+' '+(j?.error?.type||''),text:j?.error?.message||'오류 '+r.status};
+  return j;
+}
+// 시작한 검색을 적어 두어서, 폰이 잠기거나 새로고침돼도 같은 검색에 돈을 두 번 쓰지 않고 이어 받는다
+async function ttRun(name,input){
+  let all=store.get('ttrun',{}),r=all[name];
+  if(!r||Date.now()-r.t>6e5){
+    const d=(await tt(`acts/${TT_ACTOR}/runs?timeout=240&maxTotalChargeUsd=0.02`,input)).data;
+    r={id:d.id,ds:d.defaultDatasetId,t:Date.now()};all=store.get('ttrun',{});
+    for(const k in all)if(Date.now()-all[k].t>6e5)delete all[k];
+    store.set('ttrun',{...all,[name]:r});
+  }
+  let state,miss=0;
+  for(;;){
+    try{state=(await tt(`actor-runs/${r.id}?waitForFinish=20`)).data.status;miss=0}
+    catch(e){if(e.why!=='net'||++miss>5)throw e;await wait(2000);continue}
+    if(!/^(READY|RUNNING|TIMING-OUT|ABORTING)$/.test(state))break;
+    await wait(500);
+  }
+  const rows=await tt(`datasets/${r.ds}/items?clean=true&format=json&limit=${TT_MAX*2}&fields=id,url,desc,createdAt,duration,plays,followers,author,nickname,captionLanguage,cover,noResults`);
+  all=store.get('ttrun',{});delete all[name];store.set('ttrun',all);
+  if(state!=='SUCCEEDED'&&!rows.length)throw{why:'run'};
+  return rows;
+}
+function ttRow(i){
+  const views=+i.plays||0;
+  return{id:String(i.id),url:/^https:\/\/www\.tiktok\.com\//.test(i.url)?i.url:`https://www.tiktok.com/@${encodeURIComponent(i.author||'')}/video/${encodeURIComponent(i.id)}`,title:i.desc||'(설명 없음)',ch:i.nickname||i.author||'',at:Date.parse(i.createdAt),views,v0:views,t0:Date.now(),subs:+i.followers||0,sec:Math.round(+i.duration||0),short:true,
+    kr:hangul(i.desc)||hangul(i.nickname)||/^ko/.test(i.captionLanguage||''),pic:/^https:\/\//.test(i.cover||'')?i.cover:''};
+}
+function explainTT(e){
+  const w=(e.why||'')+' '+(e.text||'');
+  if(e.why==='net')return['인터넷에 연결되지 않았거나 Apify 서버에 닿지 못했습니다.','다시 시도',()=>load()];
+  if(e.why==='run')return['틱톡이 응답하지 않아 찾지 못했습니다. 잠시 뒤 다시 시도하세요.','다시 시도',()=>load()];
+  if(/^401/.test(w))return['Apify 토큰이 맞지 않습니다. 토큰을 다시 확인하세요.','토큰 확인',openTT];
+  if(/^429|memory|concurrent/i.test(w))return['지금 다른 검색이 돌고 있거나 요청이 많습니다. 잠시 뒤 다시 시도하세요.','다시 시도',()=>load()];
+  if(/^402|usage|not-enough|credit/i.test(w))return['이번 달 Apify 크레딧을 다 썼습니다. 다음 달 사용량이 새로 시작될 때 다시 쓸 수 있습니다. 전에 찾은 주제는 하루 동안 그대로 볼 수 있습니다.'];
+  return['틱톡 영상을 불러오지 못했습니다. '+(e.text||''),'다시 시도',()=>load()];
+}
+async function loadTT(more,fresh){
+  const id=++run;busy=false;
+  if(!ttKey){sample();return}
+  const name=CATS[S.cat][0],kr=S.area==='kr',floor=+S.min?1e4:0,ck=[q||name,S.days,S.area,floor,q?'q':''].join('|');
+  for(const k in ttCache)if(Date.now()-ttCache[k].t>TT_KEEP)delete ttCache[k];
+  const hit=ttCache[ck];
+  // 돈이 드는 검색이라 하루 안에 찾은 결과는 다시 찾지 않고 보여준다. 새로 찾는 것은 버튼으로만 한다.
+  if(!more&&!fresh&&hit){({vids,next}=hit);found=hit.t;$('more').disabled=$('again').disabled=false;say();draw();return}
+  const words=q?[q]:((kr?TT_KR[name]:TT_ALL[name])||CATS[S.cat][1]).split('|'),page=more?next[0]:0,kws=words.slice(page*3,page*3+3),old=more?vids:[],days=S.days;
+  $('more').disabled=$('again').disabled=true;$('list').classList.add('busy');say();$('info').textContent='틱톡에서 찾는 중입니다. 보통 10초쯤, 길면 2~3분 걸립니다.';
+  await wait(700);if(id!==run)return; // 주제를 빠르게 넘길 때는 검색하지 않는다
+  try{
+    const rows=await ttRun(ck+'|'+page,{keywords:kws,maxVideosPerKeyword:Math.floor(TT_MAX/kws.length),maxVideosTotal:TT_MAX,sortOrder:'relevance',datePosted:days===1?'today':days<=7?'thisWeek':'thisMonth',postedAfter:days+(days===1?' day':' days'),outputFormat:'native',...(floor?{minPlays:floor}:{})});
+    const now=Date.now(),by=new Map(old.map(v=>[v.id,v]));
+    for(const i of rows){if(!i||i.noResults||!i.id)continue;const v=ttRow(i);if(v.at&&now-v.at<days*864e5+36e5&&!by.has(v.id))by.set(v.id,v)}
+    const got={t:more?hit?.t||now:now,vids:[...by.values()],next:words.length>(page+1)*3?[page+1]:[]};
+    ttCache[ck]=got;const keep=Object.keys(ttCache).sort((a,b)=>ttCache[b].t-ttCache[a].t).slice(0,24);
+    ttCache=Object.fromEntries(keep.map(k=>[k,ttCache[k]]));store.set('ttcache',ttCache);
+    if(id!==run)return;
+    ({vids,next}=got);found=got.t;say();draw();
+  }catch(e){
+    if(id!==run)return;
+    if(!e.why)console.error(e);
+    if(!more&&!fresh){vids=[];next=[]}draw();
+    if(!vids.length)$('info').textContent='';say(...explainTT(e));
+  }finally{if(id===run)$('more').disabled=$('again').disabled=false}
+}
+function openTT(){$('ttKey').value=ttKey;$('ttDlg').showModal()}
+function stamp(){
+  $('again').hidden=src!=='tt'||!ttKey||!found;
+  if(src==='tt'){$('live').hidden=!ttKey||!found;$('live').textContent=new Date(found).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})+'에 찾은 결과 · 새로 찾으면 약 0.01달러';return}
+  $('live').hidden=!key||!vids.length;$('live').textContent='조회수 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit',second:'2-digit'})+' 기준 · 1분마다 새로 읽습니다'}
 function card(v,top,tall){
-  const a=el(v.id?'a':'div','v'+(top?' top':''));if(v.id){a.href='https://www.youtube.com/'+(v.short?'shorts/':'watch?v=')+encodeURIComponent(v.id);a.target='_blank';a.rel='noopener'}
-  const p=el('div','pic');if(v.pic){const i=el('img');i.src=v.pic;i.alt='';i.loading=top?'eager':'lazy';p.append(i)}else if(v.color)p.style.background=v.color;
+  const a=el(v.id?'a':'div','v'+(top?' top':''));if(v.id){a.href=v.url||'https://www.youtube.com/'+(v.short?'shorts/':'watch?v=')+encodeURIComponent(v.id);a.target='_blank';a.rel='noopener'}
+  const p=el('div','pic');if(v.pic){const i=el('img');if(v.url){i.referrerPolicy='no-referrer';i.onerror=()=>i.remove()}i.src=v.pic;i.alt='';i.loading=top?'eager':'lazy';p.append(i)}else if(v.color)p.style.background=v.color;
   p.append(el('span','len',v.live?'라이브':clock(v.sec)));
   const b=el('div'),big=el('p','speed'),m=el('p','m'),n=el('p','m'),g=el('p','m up');
   v.fill=()=>{
     const x=ratio(v),lead=S.sort==='ratio'&&x>=1;
-    big.textContent=lead?`구독자의 ${num(x)}배`:`시간당 ${num(speed(v))}회`;
+    big.textContent=lead?`${fans()}의 ${num(x)}배`:`시간당 ${num(speed(v))}회`;
     m.replaceChildren(el('b','','조회수 '+num(v.views)+'회'),' · '+ago(v));
-    n.textContent=v.ch+(v.subs?` · 구독자 ${num(v.subs)}명`:'')+(lead?` · 시간당 ${num(speed(v))}회`:x>=2?` · 구독자의 ${num(x)}배`:'');
+    n.textContent=v.ch+(v.subs?` · ${fans()} ${num(v.subs)}명`:'')+(lead?` · 시간당 ${num(speed(v))}회`:x>=2?` · ${fans()}의 ${num(x)}배`:'');
     const d=v.views-v.v0;g.hidden=!(d>0);if(d>0)g.textContent=`최근 ${Math.max(1,Math.round((Date.now()-v.t0)/6e4))}분 동안 +${d.toLocaleString('ko-KR')}회`;
   };
   v.fill();b.append(big,el('h2','',v.title),m,n,g);a.append(p,b);return a;
 }
 function draw(){
-  const f={speed,views:v=>v.views,ratio,new:v=>v.at}[S.sort],tall=S.kind==='short';
+  const f={speed,views:v=>v.views,ratio,new:v=>v.at}[S.sort],tall=src==='tt'||S.kind==='short';
   for(const v of vids)v.fill=null;
-  const out=vids.filter(v=>(S.area==='all'||v.kr)&&(S.kind==='any'||v.short===tall)&&v.views>=+S.min&&(!+S.size||v.subs&&v.subs<=+S.size)).sort((a,b)=>f(b)-f(a));
+  const out=vids.filter(v=>(S.area==='all'||v.kr)&&(src==='tt'||S.kind==='any'||v.short===tall)&&v.views>=+S.min&&(!+S.size||v.subs&&v.subs<=+S.size)).sort((a,b)=>f(b)-f(a));
   $('list').classList.remove('busy');$('list').classList.toggle('tall',tall);$('list').replaceChildren(...out.map((v,i)=>card(v,!i&&!tall)));
   $('more').hidden=!next.length;stamp();
-  $('info').textContent=out.length?`${S.area==='kr'?'한국':'전 세계'} · ${CATS[S.cat][0]}${q?` “${q}”`:''} · 최근 ${DAYS.find(d=>d[0]===S.days)[1]} · ${out.length}개`:vids.length?'조건에 맞는 영상이 없습니다. 채널 크기나 최소 조회수를 낮추거나 "더 찾기"를 눌러보세요.':'찾은 영상이 없습니다. 기간을 늘리거나 다른 주제를 골라보세요.';
+  $('info').textContent=out.length?`${S.area==='kr'?'한국':'전 세계'} · ${q&&src==='tt'?'검색':CATS[S.cat][0]}${q?` “${q}”`:''} · 최근 ${DAYS.find(d=>d[0]===S.days)[1]} · ${out.length}개`:vids.length?'조건에 맞는 영상이 없습니다. 채널 크기나 최소 조회수를 낮추거나 "더 찾기"를 눌러보세요.':'찾은 영상이 없습니다. 기간을 늘리거나 다른 주제를 골라보세요.';
 }
 function sample(){
   const now=Date.now(),T=['길고양이가 매일 같은 시간에 찾아오는 이유','10분 만에 끝내는 토마토 파스타','초보가 처음 완주한 하프 마라톤','방 하나를 20만 원으로 바꿔봤습니다','할머니가 처음 먹어본 마라탕','퇴근하고 만든 3천 원 도시락','강아지가 청소기를 만났을 때','한 달 동안 매일 줄넘기 천 개'],
   D=[[5,212e4,8200],[9,86e4,2.1e4],[14,33e4,4e3],[31,140e4,5.1e4],[20,98e4,1.2e4],[44,60e4,3e4],[50,153e4,64e4],[62,45e4,6e4]],C=['#c65d3b','#28536b','#b8902f','#3b3a63','#4f6b46','#a63f55','#7b5239','#4a7c86'];
   vids=T.map((t,i)=>({title:t,ch:'예시 채널 '+(i+1),at:now-D[i][0]*36e5,views:D[i][1],v0:D[i][1],t0:now,subs:D[i][2],sec:[48,58,41,59,37,55,24,52][i],color:C[i],short:true,kr:true}));next=[];draw();
   $('info').textContent='아래는 화면을 보여드리려고 만든 예시입니다. 실제 영상이 아닙니다.';
-  say('구글 무료 키를 한 번 연결하면 실제 영상이 나옵니다. 5분쯤 걸립니다.','키 연결하기',openKey);
+  found=0;$('live').hidden=$('again').hidden=true;
+  if(src==='tt')say('Apify 무료 토큰을 한 번 연결하면 실제 틱톡 영상이 나옵니다. 5분쯤 걸립니다.','토큰 연결하기',openTT);
+  else say('구글 무료 키를 한 번 연결하면 실제 영상이 나옵니다. 5분쯤 걸립니다.','키 연결하기',openKey);
 }
 function openKey(){$('key').value=key;$('dlg').showModal()}
 function sync(){
   document.querySelectorAll('#cats button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.cat));
   document.querySelectorAll('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',DAYS[i][0]===S.days));
-  for(const k of['sort','kind','size','min','area'])$(k).value=S[k];S.name=CATS[S.cat][0];store.set('opt2',S);
+  for(const k of['sort','kind','size','min','area'])$(k).value=S[k];S.name=CATS[S.cat][0];store.set(src==='tt'?'opt.tt':'opt2',S);store.set('src',src);
+  document.querySelectorAll('#src button').forEach((b,i)=>b.setAttribute('aria-pressed',(src==='tt')===!!i));
+  $('kindBox').hidden=src==='tt';$('keyBtn').textContent=src==='tt'?'틱톡 토큰 연결':'구글 키 연결';
+  for(const o of $('size').options)if(+o.value)o.textContent=o.textContent.replace(/구독자|팔로워/,fans());
 }
+function drawDays(){DAYS=DAYS_BY[src];$('days').replaceChildren(...DAYS.map(([d,n])=>{const b=el('button','',n);b.onclick=()=>{S.days=d;sync();load()};return b}))}
+document.querySelectorAll('#src button').forEach((b,i)=>b.onclick=()=>{
+  const to=i?'tt':'yt';if(to===src)return;
+  OPT[to].cat=S.cat;src=to;S=OPT[src];vids=[];next=[];found=0;$('list').replaceChildren();$('live').hidden=$('again').hidden=$('more').hidden=true;say();drawDays();sync();load();
+});
 CATS.forEach(([n],i)=>{const b=el('button','',n);b.onclick=()=>{S.cat=i;sync();b.scrollIntoView({block:'nearest',inline:'center'});load()};$('cats').append(b)});
-DAYS.forEach(([d,n])=>{const b=el('button','',n);b.onclick=()=>{S.days=d;sync();load()};$('days').append(b)});
+drawDays();
 for(const k of['kind','area'])$(k).onchange=e=>{S[k]=e.target.value;sync();load()};
-for(const k of['sort','size','min'])$(k).onchange=e=>{S[k]=e.target.value;sync();if(key)draw();else sample()};
+for(const k of['sort','size','min'])$(k).onchange=e=>{S[k]=e.target.value;sync();if(src==='tt'&&k==='min')load();else if(src==='tt'?ttKey:key)draw();else sample()};
 $('find').onsubmit=e=>{e.preventDefault();q=$('q').value.trim();load()};
 $('q').oninput=e=>{if(!e.target.value&&q){q='';load()}};
-$('more').onclick=()=>load(true);$('keyBtn').onclick=openKey;$('close').onclick=()=>$('dlg').close();
+$('more').onclick=()=>load(true);$('keyBtn').onclick=()=>src==='tt'?openTT():openKey();$('again').onclick=()=>loadTT(false,true);$('ttClose').onclick=()=>$('ttDlg').close();
+$('ttDel').onclick=()=>{ttKey='';store.set('ttkey','');$('ttDlg').close();load()};
+$('ttForm').onsubmit=e=>{e.preventDefault();ttKey=$('ttKey').value.trim();store.set('ttkey',ttKey);$('ttDlg').close();load()};
+$('close').onclick=()=>$('dlg').close();
 $('del').onclick=()=>{key='';store.set('key','');cache={};store.set('cache',{});$('dlg').close();load()};
 $('keyForm').onsubmit=e=>{e.preventDefault();key=$('key').value.trim();store.set('key',key);cache={};store.set('cache',{});$('dlg').close();load()};
 setInterval(watch,WATCH);document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch()});
